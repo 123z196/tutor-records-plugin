@@ -1,0 +1,42 @@
+{
+  "name": "@local/tutor-records",
+  "version": "2.6.0",
+  "private": true,
+  "type": "module",
+  "main": "./index.js",
+  "description": "Adds a tutoring workbench entry to the sidebar with lesson records, per-student lesson preparation plans, a commute comparison using dsh-map-tools, and a weekly tutoring schedule. Records stay in local per-student text files; preparation plans, the address book, and the weekly schedule are stored locally in the DSH data folder.",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "storage.js",
+    "plan.js",
+    "prep-store.js",
+    "prep.js",
+    "planner-store.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  }
+}
